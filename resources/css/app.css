@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+/* ============================================
+   Admin Sidebar - Emerald Dark Theme
+   ============================================ */
+.flux-sidebar {
+    --sidebar-bg: theme(colors.emerald.800);
+}
+
+.flux-sidebar .flux-sidebar-item {
+    color: white;
+}
+
+.flux-sidebar .flux-sidebar-item:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.flux-sidebar .flux-sidebar-item[data-current="true"],
+.flux-sidebar .flux-sidebar-item[aria-current="page"] {
+    background-color: rgba(16, 185, 129, 0.3);
+    color: white;
+    font-weight: 600;
+}
+
+.flux-sidebar .flux-sidebar-group-heading {
+    color: theme(colors.emerald.200);
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
+
+/* -------------------------------------------------------------------------- */
+/* FullCalendar — emerald theme overrides (for admin agenda)                  */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+    .public-calendar {
+        @apply rounded-xl border border-emerald-100 bg-white p-4 shadow-sm;
+    }
+
+    .public-calendar .fc {
+        --fc-border-color: theme(colors.emerald.100);
+        --fc-button-bg-color: theme(colors.emerald.600);
+        --fc-button-border-color: theme(colors.emerald.600);
+        --fc-button-hover-bg-color: theme(colors.emerald.700);
+        --fc-button-hover-border-color: theme(colors.emerald.700);
+        --fc-button-active-bg-color: theme(colors.emerald.800);
+        --fc-button-active-border-color: theme(colors.emerald.800);
+        --fc-today-bg-color: theme(colors.emerald.50);
+        --fc-event-bg-color: theme(colors.emerald.500);
+        --fc-event-border-color: theme(colors.emerald.600);
+        --fc-page-bg-color: transparent;
+        --fc-neutral-bg-color: theme(colors.emerald.50);
+        --fc-list-event-hover-bg-color: theme(colors.emerald.50);
+    }
+
+    .public-calendar .fc .fc-toolbar-title {
+        @apply text-lg font-semibold text-emerald-900;
+    }
+
+    .public-calendar .fc .fc-button {
+        @apply rounded-lg text-sm font-medium capitalize shadow-none;
+    }
+
+    .public-calendar .fc .fc-button:focus {
+        @apply shadow-none ring-2 ring-emerald-300 ring-offset-1;
+    }
+
+    .public-calendar .fc .fc-col-header-cell-cushion,
+    .public-calendar .fc .fc-daygrid-day-number {
+        @apply text-emerald-800;
+    }
+
+    .public-calendar .fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+        @apply rounded-full bg-emerald-600 px-1.5 text-white;
+    }
+
+    .public-calendar .fc .fc-event {
+        @apply rounded-md border-0 px-1.5 py-0.5 text-xs font-medium;
+    }
+
+    .public-calendar .fc .fc-list-event-dot {
+        @apply border-emerald-500;
+    }
+
+    .public-calendar .fc .fc-scrollgrid {
+        @apply rounded-lg border-emerald-100;
+    }
+}
+
